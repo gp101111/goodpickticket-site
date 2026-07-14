@@ -1,0 +1,27 @@
+backend:
+  name: git-gateway
+  branch: main
+locale: ko
+media_folder: "src/images/uploads"
+public_folder: "/images/uploads"
+collections:
+  - name: "posts"
+    label: "정보 글"
+    folder: "src/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "제목", name: "title", widget: "string" }
+      - { label: "게시일", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - label: "카테고리"
+        name: "category"
+        widget: "select"
+        options: ["후불결제", "휴대폰 결제", "콘텐츠 이용료", "소액결제", "카드 서비스", "신용카드", "피해 예방"]
+      - { label: "목록 설명", name: "description", widget: "text" }
+      - { label: "대표 사진", name: "image", widget: "image", required: false }
+      - { label: "사진 대체 설명", name: "image_alt", widget: "string", required: false }
+      - { label: "사진 설명", name: "image_caption", widget: "string", required: false }
+      - { label: "본문", name: "body", widget: "markdown" }
+      - { label: "레이아웃", name: "layout", widget: "hidden", default: "layouts/post.njk" }
+      - { label: "태그", name: "tags", widget: "hidden", default: "post" }
+      - { label: "주소", name: "permalink", widget: "string", default: "/articles/{{slug}}/" }
